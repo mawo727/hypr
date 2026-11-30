@@ -1,0 +1,57 @@
+(defpoll player :interval "1s"
+  :initial '{"title":"","artist":"","playing":false,"art":"","progress":0,"pos":"0:00","left":"-0:00"}'
+  "python3 ~/.config/eww/scripts/player.py")
+
+(defwidget ctl [icon cmd ?class]
+  (button :class "ctl ${class}" :onclick cmd
+    (image :icon icon :icon-size "dnd")))
+
+(defwidget music []
+  (box :class "music" :orientation "v" :space-evenly false :spacing 14
+    (box :space-evenly false :spacing 14
+      (box :class "cover" :width 64 :height 64
+           :style {player.art != "" ? "background-image: url('${player.art}');" : ""})
+      (box :orientation "v" :space-evenly false :valign "center" :hexpand true
+        (label :class "title" :xalign 0 :halign "start" :limit-width 28 :text {player.title})
+        (label :class "artist" :xalign 0 :halign "start" :limit-width 32 :text {player.artist})))
+    (box :space-evenly false :spacing 10
+      (label :class "time" :text {player.pos})
+      (progress :class "bar" :hexpand true :valign "center" :value {player.progress})
+      (label :class "time" :text {player.left}))
+    (centerbox
+      (ctl :class "small" :icon "media-playlist-shuffle-symbolic"
+           :cmd "playerctl -p spotify shuffle Toggle")
+      (box :space-evenly false :spacing 32 :halign "center"
+        (ctl :icon "media-seek-backward-symbolic" :cmd "playerctl -p spotify previous")
+        (ctl :icon {player.playing ? "media-playback-pause-symbolic" : "media-playback-start-symbolic"}
+             :cmd "playerctl -p spotify play-pause")
+        (ctl :icon "media-seek-forward-symbolic" :cmd "playerctl -p spotify next"))
+      (ctl :class "small" :icon "audio-headphones-symbolic" :cmd "pavucontrol &"))))
+
+(defwindow player
+  :monitor 0
+  :geometry (geometry :x "12px" :y "50px" :width "400px" :anchor "top right")
+  :stacking "bottom"
+  :exclusive false
+  (music))
+
+(defpoll fetchtext :interval "30s"
+  "fastfetch --pipe --logo none")
+
+(defwindow fetch
+  :monitor 0
+  :geometry (geometry :x "12px" :y "10px" :anchor "top left")
+  :stacking "bottom"
+  :exclusive false
+  (box :class "fetch"
+    (label :xalign 0 :width 420 :truncate false :wrap false :text fetchtext)))
+
+(defpoll cloverimg :interval "3s"
+  "python3 ~/.config/eww/scripts/clover.py")
+
+(defwindow stats
+  :monitor 0
+  :geometry (geometry :x "12px" :y "242px" :anchor "top right")
+  :stacking "bottom"
+  :exclusive false
+  (image :path cloverimg :image-width 400 :image-height 232))

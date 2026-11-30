@@ -1,0 +1,48 @@
+* { all: unset; }
+
+window { background: transparent; }
+
+.music {
+  background: rgba(12, 12, 14, 0.92);
+  border: 1px solid #26262b;
+  border-radius: 24px;
+  padding: 16px 20px;
+  color: #f2f2f4;
+  font-family: Inter, "SF Pro Display", sans-serif;
+}
+.music .cover {
+  background-color: #222226;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+}
+.music .title  { font-size: 16px; font-weight: bold; }
+.music .artist { font-size: 15px; color: #8e8e96; }
+.music .wave   { font-size: 12px; color: #8e8e96; }
+.music .time   { font-size: 12px; color: #8e8e96; }
+
+.music .bar trough {
+  background-color: #34343a;
+  border-radius: 6px;
+  min-height: 7px;
+}
+.music .bar progress {
+  background-color: #d8d8de;
+  border-radius: 6px;
+  min-height: 7px;
+}
+.music .ctl { padding: 4px; border-radius: 10px; color: #f2f2f4; }
+.music .ctl:hover { background-color: #222226; }
+.music .small { color: #8e8e96; }
+
+.fetch {
+  background: rgba(12, 12, 14, 0.92);
+  border: 1px solid #26262b;
+  border-radius: 24px;
+  padding: 16px 20px;
+  color: #f2f2f4;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+}
+
+
